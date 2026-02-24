@@ -1,0 +1,7 @@
+#pragma once
+
+namespace chronos::version {
+inline constexpr int major = @chronos_VERSION_MAJOR@;
+inline constexpr int minor = @chronos_VERSION_MINOR@;
+inline constexpr int patch = @chronos_VERSION_PATCH@;
+} // namespace chronos::version

@@ -1,0 +1,11 @@
+function(chronos_enable_sanitizers target)
+  if (MSVC)
+    message(WARNING "Sanitizers not configured for MSVC here.")
+    return()
+  endif()
+
+  if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+    target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(${target} PRIVATE -fsanitize=address,undefined)
+  endif()
+endfunction()
